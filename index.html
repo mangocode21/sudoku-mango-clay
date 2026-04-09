@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <header class="topbar">
+        <div class="title-block">
+          <h1>Sudoku</h1>
+          <p class="subtitle">Select a cell, then choose a number.</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="board-area">
+          <div class="board-shell">
+            <div id="board" class="board" aria-label="Sudoku board"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-topbar">
+            <section id="mango-companion" class="mango-companion" aria-live="polite" data-mango-state="idle">
+              <div class="companion-copy">
+                <p class="companion-kicker">Mango Companion</p>
+                <p id="mango-message" class="companion-message is-hidden" aria-hidden="true">Calm and ready. Pick a cell.</p>
+              </div>
+              <div id="mango-visual-area" class="companion-stage">
+                <div id="mango-visual" class="companion-visual" role="img" aria-label="Mango companion">
+                  <div class="mango companion-mango">
+                    <span class="mango-leaf"></span>
+                    <span class="mango-face">
+                      <span class="mango-eye left"></span>
+                      <span class="mango-eye right"></span>
+                      <span class="mango-smile"></span>
+                    </span>
+                    <span class="mango-arm left"></span>
+                    <span class="mango-arm right"></span>
+                    <span class="mango-leg left"></span>
+                    <span class="mango-leg right"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="panel-topbar-controls">
+              <div class="difficulty" aria-label="Difficulty selection">
+                <p class="difficulty-title">Difficulty</p>
+                <div class="difficulty-select-wrap">
+                  <select id="difficulty-select" class="difficulty-select" aria-label="Select difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="normal">Normal</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="hard">Hard</option>
+                    <option value="expert">Expert</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="companion-preferences" aria-label="Mango companion display settings">
+                <p class="difficulty-title">Mango Display</p>
+                <div class="mango-toggle-row">
+                  <button type="button" id="toggle-mango-companion" class="toggle-chip" aria-pressed="true">
+                    Mango Companion
+                  </button>
+                  <button type="button" id="toggle-mango-hints" class="toggle-chip" aria-pressed="true">
+                    Hint Text
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="number-pad" aria-label="Number controls">
+            <button type="button" class="num-btn" data-value="1">1</button>
+            <button type="button" class="num-btn" data-value="2">2</button>
+            <button type="button" class="num-btn" data-value="3">3</button>
+            <button type="button" class="num-btn" data-value="4">4</button>
+            <button type="button" class="num-btn" data-value="5">5</button>
+            <button type="button" class="num-btn" data-value="6">6</button>
+            <button type="button" class="num-btn" data-value="7">7</button>
+            <button type="button" class="num-btn" data-value="8">8</button>
+            <button type="button" class="num-btn" data-value="9">9</button>
+            <button type="button" id="notes-btn" class="num-btn toggle">Notes: Off</button>
+            <button type="button" class="num-btn clear" data-clear="true">Clear</button>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="reset-btn">Reset</button>
+            <button type="button" id="new-btn">New Puzzle</button>
+          </div>
+
+          <p id="status" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <div id="floating-picker" class="floating-picker hidden" aria-hidden="true">
+      <div class="floating-picker-grid" aria-label="Mobile number picker">
+        <button type="button" class="floating-btn" data-value="1">1</button>
+        <button type="button" class="floating-btn" data-value="2">2</button>
+        <button type="button" class="floating-btn" data-value="3">3</button>
+        <button type="button" class="floating-btn" data-value="4">4</button>
+        <button type="button" class="floating-btn" data-value="5">5</button>
+        <button type="button" class="floating-btn" data-value="6">6</button>
+        <button type="button" class="floating-btn" data-value="7">7</button>
+        <button type="button" class="floating-btn" data-value="8">8</button>
+        <button type="button" class="floating-btn" data-value="9">9</button>
+        <button type="button" id="floating-notes-btn" class="floating-btn floating-btn-toggle">Notes: Off</button>
+        <button type="button" class="floating-btn floating-btn-clear" data-clear="true">Clear</button>
+      </div>
+    </div>
+
+    <section id="celebration" class="celebration hidden" aria-live="polite" aria-hidden="true">
+      <div id="celebration-card" class="celebration-card">
+        <p id="celebration-kicker" class="celebration-kicker">Perfect Finish</p>
+        <h2 id="celebration-title">You solved the Sudoku</h2>
+
+        <div class="mango-stage" role="img" aria-label="Celebrating mango character">
+          <div class="celebration-effects" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="mango">
+            <span class="mango-leaf"></span>
+            <span class="mango-face">
+              <span class="mango-eye left"></span>
+              <span class="mango-eye right"></span>
+              <span class="mango-smile"></span>
+            </span>
+            <span class="mango-arm left"></span>
+            <span class="mango-arm right"></span>
+            <span class="mango-leg left"></span>
+            <span class="mango-leg right"></span>
+          </div>
+        </div>
+
+        <button type="button" id="play-again-btn" class="celebration-btn">Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
